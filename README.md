@@ -71,14 +71,14 @@ An event's manual sponsor list keeps its drag-and-drop order. Previous events sh
 
 ## Programs
 
-Open **Programs** in Sanity Studio to manage the cards on **Our services** (`/our-services`). The existing page layout and introductory wording are retained.
+Open **Programs** in Sanity Studio to manage the numbered cards and separate partnership sections on **Our services** (`/our-services`). To update OzHarvest, open **Food support with OzHarvest**. The numbered **Community partnerships** card is a separate overview.
 
-1. Choose **Create** and enter the **Program name** and plain-text **Description**.
-2. Set **Display order** using spaced numbers such as 10, 20 and 30. Lower numbers appear first; equal numbers are sorted by name.
-3. Keep **Show on website** on and publish when the content is approved. Saving a draft alone does not change the website.
-4. To edit a program, change its details and publish the changes.
-5. To remove a program from the list, turn **Show on website** off and **publish**. The record stays in Studio.
-6. To restore a program, turn the switch on and publish again. Unpublished documents also stay off the website. Permanent deletion is not needed for routine removal.
+1. Open a record or choose **Create**. Enter the **Program name** and plain-text **Description**, leaving a blank line between paragraphs.
+2. Choose **Program card** or **Community partnership** under **Display as**. Partnerships appear below the card grid.
+3. Optionally add **Images** and provide alternative text for each. Under **Links**, add a label and a full web address for each link. Drag items to change their order. Both lists can stay empty.
+4. Set **Display order** using spaced numbers such as 10, 20 and 30. Lower numbers appear first within each section. Equal numbers are sorted by name.
+5. Keep **Show on website** on and publish when the content is approved. Saving a draft alone does not change the website.
+6. To hide a record, turn **Show on website** off and publish. To restore it, turn the switch on and publish again. The record stays in Studio.
 
 The website reads published, visible programs only. It caches the list for 60 seconds and refreshes it as visitors request the page. After publishing, allow a minute, then reload; the first request after the cache expires may still show the previous version while it refreshes. No website deployment is needed for routine content changes. If every program is hidden, the page shows an empty-list message; it does not restore the old hard-coded cards. A failed Sanity request has a separate temporary-unavailability message.
 
@@ -94,9 +94,9 @@ Complete this sequence before promoting the website change to production:
    npm run programs:seed -- --dry-run
    ```
 
-4. After checking the target shown by the dry run, run `npm run programs:seed`. It copies the four original cards, unchanged, into **unpublished drafts**. Stable IDs and an existing-document check preserve both published records and existing drafts when rerun. This is an initial import only; do not use it to restore intentionally deleted records.
-5. Review and publish the four programs in Studio. The public read client never needs a write token; do not copy a Sanity login token into the website environment.
-6. In the website preview, verify the four cards and their order. Test adding a program, publishing an edit, hiding it and restoring it. Use a separate test dataset where available; changes to the shared production dataset can affect any site using it.
+4. After checking the target shown by the dry run, run `npm run programs:seed`. It copies the four original cards and the OzHarvest section with its Newcastle link into **unpublished drafts**. Stable IDs and an existing-document check preserve both published records and existing drafts when rerun. This is an initial import only.
+5. Review and publish the five entries in Studio. The public read client never needs a write token.
+6. Verify the four cards, their order and the separate OzHarvest section in the website preview. Run `npm test` for add, edit, hide, restore, images and links. Use a separate test dataset for trial edits where available.
 7. Check the empty list and temporary-error displays, long text, mobile and desktop widths, keyboard navigation and contrast. Only then review the feature PR into `dev` and the separately approved production release.
 
 ## Registration and reminders

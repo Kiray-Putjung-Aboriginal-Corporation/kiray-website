@@ -10,6 +10,9 @@ export const visibleProgramsQuery = `
     _id,
     name,
     description,
+    placement,
+    images[defined(asset._ref)]{_key, alt, asset, crop},
+    links[]{_key, label, url},
     sortOrder
   }
 `;
