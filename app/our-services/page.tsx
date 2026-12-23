@@ -55,15 +55,12 @@ export default function ServicesPage() {
               Across the Hunter, OzHarvest drivers collect surplus food from supermarkets and other businesses.
               They deliver it to local organisations like Kiray Putjung so it reaches people who need it.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <ButtonLink href="/contact">Ask about food support</ButtonLink>
-              <a
-                href="https://www.ozharvest.org/your-local-ozharvest/newcastle/"
-                className="font-semibold text-primary-button underline underline-offset-4 hover:text-primary-button-hover"
-              >
-                Learn about OzHarvest Newcastle
-              </a>
-            </div>
+            <a
+              href="https://www.ozharvest.org/your-local-ozharvest/newcastle/"
+              className="mt-6 inline-block font-semibold text-primary-button underline underline-offset-4 hover:text-primary-button-hover"
+            >
+              Learn about OzHarvest Newcastle
+            </a>
           </div>
         </Container>
       </section>
