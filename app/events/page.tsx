@@ -68,10 +68,9 @@ export default async function EventsPage({searchParams}: EventsPageProps) {
           <SectionHeading
             eyebrow="What’s coming up"
             title="Upcoming events"
-            description="Events appear here as soon as the Kiray team publishes them."
           />
 
-          {upcomingEvents.length > 0 ? (
+          {upcomingEvents && upcomingEvents.length > 0 ? (
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {upcomingEvents.map((event) => (
                 <EventCard event={event} key={event._id} />
@@ -82,11 +81,22 @@ export default async function EventsPage({searchParams}: EventsPageProps) {
               <div className="mx-auto grid size-20 place-items-center rounded-full border-4 border-dotted border-ochre text-2xl font-black text-accent" aria-hidden="true">
                 K
               </div>
-              <h2 className="mt-6 text-3xl font-extrabold text-textPrimary">
-                No upcoming events have been published yet
-              </h2>
+              <h3 className="mt-6 text-balance text-3xl font-extrabold text-textPrimary">
+                {upcomingEvents === null
+                  ? "We couldn’t load upcoming events"
+                  : "No events are currently scheduled"}
+              </h3>
               <p className="mx-auto mt-4 max-w-2xl leading-7 text-textSecondary">
-                Please check back soon or contact Kiray Putjung if you would like to ask about upcoming community activities.
+                {upcomingEvents === null ? (
+                  "Please try again later or contact us for event details."
+                ) : (
+                  <>
+                    Check back soon for new dates or browse our{" "}
+                    <a href="#previous-events" className="font-semibold text-primary-button underline underline-offset-4">
+                      previous events
+                    </a>.
+                  </>
+                )}
               </p>
               <div className="mt-7">
                 <ButtonLink href="/contact" variant="outline">Contact Kiray</ButtonLink>

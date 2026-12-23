@@ -17,7 +17,7 @@ export default async function ServicesPage() {
       <PageHero
         eyebrow="Our services"
         title="Programs shaped by community"
-        description="Our services and activities support culture, connection, participation and opportunity. Program details will continue to grow as new work is confirmed."
+        description="We bring people together through cultural programs, community events and local partnerships."
       />
 
       <section className="bg-background py-16 sm:py-20">
@@ -44,6 +44,30 @@ export default async function ServicesPage() {
                 : "There are no programs listed at the moment. Please contact us for information."}
             </p>
           )}
+        </Container>
+      </section>
+
+      <section id="community-partnerships" className="scroll-mt-28 border-t border-border bg-surface py-16 sm:py-20">
+        <Container className="grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
+          <SectionHeading
+            eyebrow="Community partnerships"
+            title="Food support with OzHarvest"
+          />
+          <div className="max-w-2xl text-pretty leading-7 text-textSecondary sm:text-lg">
+            <p>
+              We work with OzHarvest to share rescued food with our community in Cessnock.
+            </p>
+            <p className="mt-4">
+              Across the Hunter, OzHarvest drivers collect surplus food from supermarkets and other businesses.
+              They deliver it to local organisations like Kiray Putjung so it reaches people who need it.
+            </p>
+            <a
+              href="https://www.ozharvest.org/your-local-ozharvest/newcastle/"
+              className="mt-6 inline-block font-semibold text-primary-button underline underline-offset-4 hover:text-primary-button-hover"
+            >
+              Learn about OzHarvest Newcastle
+            </a>
+          </div>
         </Container>
       </section>
 

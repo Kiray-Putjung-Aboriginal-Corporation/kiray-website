@@ -40,7 +40,7 @@ function getSearchPattern(search: string) {
   return terms.length > 0 ? terms.map((term) => "*" + term + "*").join(" ") : "";
 }
 
-export async function getUpcomingEvents(now: string): Promise<KirayEvent[]> {
+export async function getUpcomingEvents(now: string): Promise<KirayEvent[] | null> {
   try {
     return await sanityClient.fetch<KirayEvent[]>(
       upcomingEventsQuery,
@@ -49,7 +49,7 @@ export async function getUpcomingEvents(now: string): Promise<KirayEvent[]> {
     );
   } catch (error) {
     console.error("Unable to load upcoming events from Sanity.", error);
-    return [];
+    return null;
   }
 }
 
