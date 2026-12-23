@@ -19,7 +19,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Our services"
         title="Programs shaped by community"
-        description="Our services and activities support culture, connection, participation and opportunity. Program details will continue to grow as new work is confirmed."
+        description="We bring people together through cultural programs and community events. We also work with OzHarvest to share rescued food with our community."
       />
 
       <section className="bg-background py-16 sm:py-20">
